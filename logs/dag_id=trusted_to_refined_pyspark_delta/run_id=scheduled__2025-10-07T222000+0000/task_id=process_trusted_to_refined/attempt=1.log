@@ -1,0 +1,59 @@
+[2025-10-07T22:30:01.647+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-07T22:30:01.667+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:20:00+00:00 [queued]>
+[2025-10-07T22:30:01.672+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:20:00+00:00 [queued]>
+[2025-10-07T22:30:01.674+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-07T22:30:01.683+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): process_trusted_to_refined> on 2025-10-07 22:20:00+00:00
+[2025-10-07T22:30:01.687+0000] {standard_task_runner.py:64} INFO - Started process 5347 to run task
+[2025-10-07T22:30:01.690+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'trusted_to_refined_pyspark_delta', 'process_trusted_to_refined', 'scheduled__2025-10-07T22:20:00+00:00', '--job-id', '97', '--raw', '--subdir', 'DAGS_FOLDER/dag_trusted_to_refined.py', '--cfg-path', '/tmp/tmpoxo8715t']
+[2025-10-07T22:30:01.692+0000] {standard_task_runner.py:91} INFO - Job 97: Subtask process_trusted_to_refined
+[2025-10-07T22:30:01.729+0000] {task_command.py:426} INFO - Running <TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:20:00+00:00 [running]> on host 28c204fbf4a8
+[2025-10-07T22:30:01.786+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='Fia' AIRFLOW_CTX_DAG_ID='trusted_to_refined_pyspark_delta' AIRFLOW_CTX_TASK_ID='process_trusted_to_refined' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T22:20:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-07T22:20:00+00:00'
+[2025-10-07T22:30:01.787+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-07T22:30:04.863+0000] {logging_mixin.py:188} INFO - Lendo dados da camada Trusted (Delta Lake)...
+[2025-10-07T22:30:10.085+0000] {local_task_job_runner.py:124} ERROR - Received SIGTERM. Terminating subprocesses
+[2025-10-07T22:30:10.089+0000] {process_utils.py:132} INFO - Sending 15 to group 5347. PIDs of all processes in the group: [5348, 5347]
+[2025-10-07T22:30:10.094+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 5347
+[2025-10-07T22:30:10.096+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2025-10-07T22:30:10.097+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-07T22:30:10.112+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dag_trusted_to_refined.py", line 57, in process_trusted_to_refined
+    .save(f"{REFINED_PATH}v1_titles_by_type")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/pyspark/sql/readwriter.py", line 1463, in save
+    self._jwrite.save(path)
+  File "/home/airflow/.local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1321, in __call__
+    answer = self.gateway_client.send_command(command)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/py4j/java_gateway.py", line 1038, in send_command
+    response = connection.send_command(command)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/py4j/clientserver.py", line 511, in send_command
+    answer = smart_decode(self.stream.readline()[:-1])
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/socket.py", line 706, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2613, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2025-10-07T22:30:10.130+0000] {taskinstance.py:1206} INFO - Marking task as UP_FOR_RETRY. dag_id=trusted_to_refined_pyspark_delta, task_id=process_trusted_to_refined, run_id=scheduled__2025-10-07T22:20:00+00:00, execution_date=20251007T222000, start_date=20251007T223001, end_date=20251007T223010
+[2025-10-07T22:30:10.632+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=5347, status='terminated', exitcode=2, started='22:30:01') (5347) terminated with exit code 2
+[2025-10-07T22:30:10.640+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=5348, status='terminated', started='22:30:01') (5348) terminated with exit code None
+[2025-10-07T22:30:10.642+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 143
+[2025-10-07T22:30:10.662+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check

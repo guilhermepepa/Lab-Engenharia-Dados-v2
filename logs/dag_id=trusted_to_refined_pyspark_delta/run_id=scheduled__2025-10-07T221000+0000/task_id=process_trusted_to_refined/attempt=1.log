@@ -1,0 +1,19 @@
+[2025-10-07T22:20:01.819+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-07T22:20:01.842+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:10:00+00:00 [queued]>
+[2025-10-07T22:20:01.848+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:10:00+00:00 [queued]>
+[2025-10-07T22:20:01.850+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-07T22:20:01.858+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): process_trusted_to_refined> on 2025-10-07 22:10:00+00:00
+[2025-10-07T22:20:01.862+0000] {standard_task_runner.py:64} INFO - Started process 5555 to run task
+[2025-10-07T22:20:01.866+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'trusted_to_refined_pyspark_delta', 'process_trusted_to_refined', 'scheduled__2025-10-07T22:10:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/dag_trusted_to_refined.py', '--cfg-path', '/tmp/tmpesihef5m']
+[2025-10-07T22:20:01.868+0000] {standard_task_runner.py:91} INFO - Job 84: Subtask process_trusted_to_refined
+[2025-10-07T22:20:01.910+0000] {task_command.py:426} INFO - Running <TaskInstance: trusted_to_refined_pyspark_delta.process_trusted_to_refined scheduled__2025-10-07T22:10:00+00:00 [running]> on host 28c204fbf4a8
+[2025-10-07T22:20:01.970+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='Fia' AIRFLOW_CTX_DAG_ID='trusted_to_refined_pyspark_delta' AIRFLOW_CTX_TASK_ID='process_trusted_to_refined' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T22:10:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-07T22:10:00+00:00'
+[2025-10-07T22:20:01.971+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-07T22:20:05.458+0000] {logging_mixin.py:188} INFO - Lendo dados da camada Trusted (Delta Lake)...
+[2025-10-07T22:20:28.198+0000] {logging_mixin.py:188} INFO - Todas as visões foram processadas e salvas em Delta na camada Refined (Gold).
+[2025-10-07T22:20:28.326+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-07T22:20:28.327+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-07T22:20:28.335+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=trusted_to_refined_pyspark_delta, task_id=process_trusted_to_refined, run_id=scheduled__2025-10-07T22:10:00+00:00, execution_date=20251007T221000, start_date=20251007T222001, end_date=20251007T222028
+[2025-10-07T22:20:28.382+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-10-07T22:20:28.395+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-07T22:20:28.398+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

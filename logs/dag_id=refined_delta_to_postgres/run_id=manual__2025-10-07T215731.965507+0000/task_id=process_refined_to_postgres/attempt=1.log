@@ -1,0 +1,34 @@
+[2025-10-07T21:57:34.211+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-07T21:57:34.231+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: refined_delta_to_postgres.process_refined_to_postgres manual__2025-10-07T21:57:31.965507+00:00 [queued]>
+[2025-10-07T21:57:34.236+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: refined_delta_to_postgres.process_refined_to_postgres manual__2025-10-07T21:57:31.965507+00:00 [queued]>
+[2025-10-07T21:57:34.237+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 2
+[2025-10-07T21:57:34.250+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): process_refined_to_postgres> on 2025-10-07 21:57:31.965507+00:00
+[2025-10-07T21:57:34.254+0000] {standard_task_runner.py:64} INFO - Started process 334 to run task
+[2025-10-07T21:57:34.257+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'refined_delta_to_postgres', 'process_refined_to_postgres', 'manual__2025-10-07T21:57:31.965507+00:00', '--job-id', '75', '--raw', '--subdir', 'DAGS_FOLDER/dag_refined_to_postgres2.py', '--cfg-path', '/tmp/tmp5rd82rr4']
+[2025-10-07T21:57:34.259+0000] {standard_task_runner.py:91} INFO - Job 75: Subtask process_refined_to_postgres
+[2025-10-07T21:57:34.296+0000] {task_command.py:426} INFO - Running <TaskInstance: refined_delta_to_postgres.process_refined_to_postgres manual__2025-10-07T21:57:31.965507+00:00 [running]> on host 28c204fbf4a8
+[2025-10-07T21:57:34.368+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='Fia' AIRFLOW_CTX_DAG_ID='refined_delta_to_postgres' AIRFLOW_CTX_TASK_ID='process_refined_to_postgres' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T21:57:31.965507+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-07T21:57:31.965507+00:00'
+[2025-10-07T21:57:34.369+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-07T21:57:41.330+0000] {logging_mixin.py:188} INFO - Iniciando carga da camada Refined (Delta) para o PostgreSQL...
+[2025-10-07T21:57:41.330+0000] {logging_mixin.py:188} INFO - Lendo dados de: s3a://refined/movies/v1_titles_by_type
+[2025-10-07T21:57:44.979+0000] {logging_mixin.py:188} INFO - Escrevendo dados na tabela PostgreSQL: titles_by_type
+[2025-10-07T21:57:48.703+0000] {logging_mixin.py:188} INFO - Tabela 'titles_by_type' carregada com sucesso!
+[2025-10-07T21:57:48.704+0000] {logging_mixin.py:188} INFO - Lendo dados de: s3a://refined/movies/v2_top10_countries
+[2025-10-07T21:57:48.833+0000] {logging_mixin.py:188} INFO - Escrevendo dados na tabela PostgreSQL: top10_countries
+[2025-10-07T21:57:49.790+0000] {logging_mixin.py:188} INFO - Tabela 'top10_countries' carregada com sucesso!
+[2025-10-07T21:57:49.791+0000] {logging_mixin.py:188} INFO - Lendo dados de: s3a://refined/movies/v3_avg_duration
+[2025-10-07T21:57:49.883+0000] {logging_mixin.py:188} INFO - Escrevendo dados na tabela PostgreSQL: avg_duration_by_type
+[2025-10-07T21:57:50.738+0000] {logging_mixin.py:188} INFO - Tabela 'avg_duration_by_type' carregada com sucesso!
+[2025-10-07T21:57:50.739+0000] {logging_mixin.py:188} INFO - Lendo dados de: s3a://refined/movies/v4_titles_by_year
+[2025-10-07T21:57:50.816+0000] {logging_mixin.py:188} INFO - Escrevendo dados na tabela PostgreSQL: titles_by_year
+[2025-10-07T21:57:51.597+0000] {logging_mixin.py:188} INFO - Tabela 'titles_by_year' carregada com sucesso!
+[2025-10-07T21:57:51.598+0000] {logging_mixin.py:188} INFO - Lendo dados de: s3a://refined/movies/v5_longest_descriptions
+[2025-10-07T21:57:51.691+0000] {logging_mixin.py:188} INFO - Escrevendo dados na tabela PostgreSQL: longest_descriptions
+[2025-10-07T21:57:52.472+0000] {logging_mixin.py:188} INFO - Tabela 'longest_descriptions' carregada com sucesso!
+[2025-10-07T21:57:52.473+0000] {logging_mixin.py:188} INFO - Processo de carga para o PostgreSQL concluído.
+[2025-10-07T21:57:52.727+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-07T21:57:52.728+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-07T21:57:52.736+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=refined_delta_to_postgres, task_id=process_refined_to_postgres, run_id=manual__2025-10-07T21:57:31.965507+00:00, execution_date=20251007T215731, start_date=20251007T215734, end_date=20251007T215752
+[2025-10-07T21:57:52.781+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-10-07T21:57:52.794+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-07T21:57:52.798+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

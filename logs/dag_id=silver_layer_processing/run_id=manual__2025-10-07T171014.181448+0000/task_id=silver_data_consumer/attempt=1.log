@@ -1,0 +1,100 @@
+[2025-10-07T17:10:16.144+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-07T17:10:16.169+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: silver_layer_processing.silver_data_consumer manual__2025-10-07T17:10:14.181448+00:00 [queued]>
+[2025-10-07T17:10:16.176+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: silver_layer_processing.silver_data_consumer manual__2025-10-07T17:10:14.181448+00:00 [queued]>
+[2025-10-07T17:10:16.176+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-10-07T17:10:16.183+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): silver_data_consumer> on 2025-10-07 17:10:14.181448+00:00
+[2025-10-07T17:10:16.188+0000] {standard_task_runner.py:64} INFO - Started process 24320 to run task
+[2025-10-07T17:10:16.190+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'silver_layer_processing', 'silver_data_consumer', 'manual__2025-10-07T17:10:14.181448+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/dag_bronze_to_silver.py', '--cfg-path', '/tmp/tmpaupg72di']
+[2025-10-07T17:10:16.192+0000] {standard_task_runner.py:91} INFO - Job 8: Subtask silver_data_consumer
+[2025-10-07T17:10:16.223+0000] {task_command.py:426} INFO - Running <TaskInstance: silver_layer_processing.silver_data_consumer manual__2025-10-07T17:10:14.181448+00:00 [running]> on host a868a53c01e4
+[2025-10-07T17:10:16.271+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='Fia' AIRFLOW_CTX_DAG_ID='silver_layer_processing' AIRFLOW_CTX_TASK_ID='silver_data_consumer' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T17:10:14.181448+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-07T17:10:14.181448+00:00'
+[2025-10-07T17:10:16.273+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-07T17:10:16.418+0000] {logging_mixin.py:188} INFO - Start - Consumer
+[2025-10-07T17:10:16.421+0000] {conn.py:396} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=kafka-broker:29092 <connecting> [IPv4 ('172.20.0.10', 29092)]>: connecting to kafka-broker:29092 [('172.20.0.10', 29092) IPv4]
+[2025-10-07T17:10:16.435+0000] {conn.py:618} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=kafka-broker:29092 <checking_api_versions_recv> [IPv4 ('172.20.0.10', 29092)]>: Broker version identified as 2.6
+[2025-10-07T17:10:16.519+0000] {conn.py:457} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=kafka-broker:29092 <connected> [IPv4 ('172.20.0.10', 29092)]>: Connection complete.
+[2025-10-07T17:10:16.520+0000] {consumer.py:120} WARNING - group_id is None: disabling auto-commit.
+[2025-10-07T17:10:16.521+0000] {subscription_state.py:181} INFO - Updating subscribed topics to: ('sink-raw',)
+[2025-10-07T17:10:16.522+0000] {logging_mixin.py:188} INFO - Start Consumer Config
+[2025-10-07T17:10:16.525+0000] {subscription_state.py:254} INFO - Updated partition assignment: [('sink-raw', 0)]
+[2025-10-07T17:10:16.527+0000] {conn.py:396} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=101 host=kafka-broker:29092 <connecting> [IPv4 ('172.20.0.10', 29092)]>: connecting to kafka-broker:29092 [('172.20.0.10', 29092) IPv4]
+[2025-10-07T17:10:16.579+0000] {conn.py:457} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=101 host=kafka-broker:29092 <connected> [IPv4 ('172.20.0.10', 29092)]>: Connection complete.
+[2025-10-07T17:10:16.580+0000] {conn.py:945} INFO - <BrokerConnection client_id=kafka-python-2.2.15, node_id=bootstrap-0 host=kafka-broker:29092 <connected> [IPv4 ('172.20.0.10', 29092)]>: Closing connection. 
+[2025-10-07T17:10:16.592+0000] {fetcher.py:418} INFO - Resetting offset for partition ('sink-raw', 0) to offset 0.
+[2025-10-07T17:10:16.616+0000] {logging_mixin.py:188} INFO - Evento recebido: raw/netflix_titles.csv
+[2025-10-07T17:10:16.617+0000] {logging_mixin.py:188} INFO - bronze_path: s3a://raw/netflix_titles.csv
+[2025-10-07T17:10:24.007+0000] {logging_mixin.py:188} INFO - Dados limpos, salvando na camada Silver...
+[2025-10-07T17:10:24.157+0000] {logging_mixin.py:188} INFO - Nenhuma tabela Delta existente. Criando nova. Detalhe: [DELTA_MISSING_DELTA_TABLE] `s3a://trusted/movies/` is not a Delta table.
+[2025-10-07T17:10:31.211+0000] {logging_mixin.py:188} INFO - Dados atualizados com sucesso na camada Silver Delta: s3a://trusted/movies/
+[2025-10-07T17:10:31.331+0000] {logging_mixin.py:188} INFO - Evento recebido: raw/netflix_titles.csv
+[2025-10-07T17:10:31.332+0000] {logging_mixin.py:188} INFO - bronze_path: s3a://raw/netflix_titles.csv
+[2025-10-07T17:10:33.259+0000] {logging_mixin.py:188} INFO - Dados limpos, salvando na camada Silver...
+[2025-10-07T17:10:33.433+0000] {logging_mixin.py:188} INFO - Tabela Delta existente — aplicando MERGE (upsert)
+[2025-10-07T17:10:38.071+0000] {logging_mixin.py:188} INFO - Dados atualizados com sucesso na camada Silver Delta: s3a://trusted/movies/
+[2025-10-07T17:10:38.555+0000] {logging_mixin.py:188} INFO - Evento recebido: raw/netflix_titles.csv
+[2025-10-07T17:10:38.558+0000] {logging_mixin.py:188} INFO - bronze_path: s3a://raw/netflix_titles.csv
+[2025-10-07T17:10:40.316+0000] {logging_mixin.py:188} INFO - Dados limpos, salvando na camada Silver...
+[2025-10-07T17:10:40.438+0000] {logging_mixin.py:188} INFO - Tabela Delta existente — aplicando MERGE (upsert)
+[2025-10-07T17:10:44.301+0000] {logging_mixin.py:188} INFO - Dados atualizados com sucesso na camada Silver Delta: s3a://trusted/movies/
+[2025-10-07T17:14:57.004+0000] {logging_mixin.py:188} INFO - Evento recebido: raw/netflix_titles2.csv
+[2025-10-07T17:14:57.005+0000] {logging_mixin.py:188} INFO - bronze_path: s3a://raw/netflix_titles2.csv
+[2025-10-07T17:14:57.892+0000] {logging_mixin.py:188} INFO - Dados limpos, salvando na camada Silver...
+[2025-10-07T17:14:58.088+0000] {logging_mixin.py:188} INFO - Tabela Delta existente — aplicando MERGE (upsert)
+[2025-10-07T17:15:02.124+0000] {logging_mixin.py:188} INFO - Dados atualizados com sucesso na camada Silver Delta: s3a://trusted/movies/
+[2025-10-07T17:16:39.257+0000] {logging_mixin.py:188} INFO - Evento recebido: raw/netflix_titles3.csv
+[2025-10-07T17:16:39.258+0000] {logging_mixin.py:188} INFO - bronze_path: s3a://raw/netflix_titles3.csv
+[2025-10-07T17:16:39.969+0000] {logging_mixin.py:188} INFO - Dados limpos, salvando na camada Silver...
+[2025-10-07T17:16:40.073+0000] {logging_mixin.py:188} INFO - Tabela Delta existente — aplicando MERGE (upsert)
+[2025-10-07T17:16:42.534+0000] {logging_mixin.py:188} INFO - Dados atualizados com sucesso na camada Silver Delta: s3a://trusted/movies/
+[2025-10-07T18:51:00.049+0000] {local_task_job_runner.py:124} ERROR - Received SIGTERM. Terminating subprocesses
+[2025-10-07T18:51:00.074+0000] {process_utils.py:132} INFO - Sending 15 to group 24320. PIDs of all processes in the group: [24321, 24320]
+[2025-10-07T18:51:00.076+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 24320
+[2025-10-07T18:51:00.081+0000] {taskinstance.py:2611} ERROR - Received SIGTERM. Terminating subprocesses.
+[2025-10-07T18:51:00.094+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-07T18:51:00.196+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/dag_bronze_to_silver.py", line 115, in consume_data
+    for message in consumer:
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/consumer/group.py", line 1188, in __next__
+    return next(self._iterator)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/consumer/group.py", line 1160, in _message_generator_v2
+    record_map = self.poll(timeout_ms=timeout_ms, update_offsets=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/consumer/group.py", line 684, in poll
+    records = self._poll_once(timer, max_records, update_offsets=update_offsets)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/consumer/group.py", line 731, in _poll_once
+    self._client.poll(timeout_ms=poll_timeout_ms)
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/client_async.py", line 685, in poll
+    self._poll(timeout / 1000)
+  File "/home/airflow/.local/lib/python3.11/site-packages/kafka/client_async.py", line 728, in _poll
+    ready = self._selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 2613, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2025-10-07T18:51:00.227+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=silver_layer_processing, task_id=silver_data_consumer, run_id=manual__2025-10-07T17:10:14.181448+00:00, execution_date=20251007T171014, start_date=20251007T171016, end_date=20251007T185100
+[2025-10-07T18:51:00.336+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=24320, status='terminated', exitcode=2, started='17:10:15') (24320) terminated with exit code 2
+[2025-10-07T18:51:01.084+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=24321, status='terminated', started='17:10:15') (24321) terminated with exit code None
+[2025-10-07T18:51:01.086+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 143
+[2025-10-07T18:51:01.163+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-07T18:51:02.045+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

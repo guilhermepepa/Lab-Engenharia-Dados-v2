@@ -1,0 +1,12 @@
+docker compose up -d airflow-webserver  airflow-scheduler airflow-triggerer airflow-init airflow-cli
+
+docker compose up -d nifi minio metabase
+
+docker compose up -d mc zookeeper2 kafka-broker
+
+
+docker exec -it kafka-broker /bin/bash
+
+kafka-topics --bootstrap-server localhost:9092 --list 
+
+kafka-console-consumer --bootstrap-server localhost:9092 --topic sink-raw --from-beginning

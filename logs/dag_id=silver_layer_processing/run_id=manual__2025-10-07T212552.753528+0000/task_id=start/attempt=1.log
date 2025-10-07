@@ -1,0 +1,17 @@
+[2025-10-07T21:25:53.714+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-07T21:25:53.739+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: silver_layer_processing.start manual__2025-10-07T21:25:52.753528+00:00 [queued]>
+[2025-10-07T21:25:53.746+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: silver_layer_processing.start manual__2025-10-07T21:25:52.753528+00:00 [queued]>
+[2025-10-07T21:25:53.747+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 1
+[2025-10-07T21:25:53.757+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): start> on 2025-10-07 21:25:52.753528+00:00
+[2025-10-07T21:25:53.762+0000] {standard_task_runner.py:64} INFO - Started process 2415 to run task
+[2025-10-07T21:25:53.766+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'silver_layer_processing', 'start', 'manual__2025-10-07T21:25:52.753528+00:00', '--job-id', '62', '--raw', '--subdir', 'DAGS_FOLDER/dag_bronze_to_silver.py', '--cfg-path', '/tmp/tmppu34xf1f']
+[2025-10-07T21:25:53.770+0000] {standard_task_runner.py:91} INFO - Job 62: Subtask start
+[2025-10-07T21:25:53.826+0000] {task_command.py:426} INFO - Running <TaskInstance: silver_layer_processing.start manual__2025-10-07T21:25:52.753528+00:00 [running]> on host 542b019e6792
+[2025-10-07T21:25:53.905+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='Fia' AIRFLOW_CTX_DAG_ID='silver_layer_processing' AIRFLOW_CTX_TASK_ID='start' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T21:25:52.753528+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-07T21:25:52.753528+00:00'
+[2025-10-07T21:25:53.908+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-07T21:25:54.076+0000] {logging_mixin.py:188} INFO - Jobs Started
+[2025-10-07T21:25:54.077+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-07T21:25:54.078+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-07T21:25:54.084+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=silver_layer_processing, task_id=start, run_id=manual__2025-10-07T21:25:52.753528+00:00, execution_date=20251007T212552, start_date=20251007T212553, end_date=20251007T212554
+[2025-10-07T21:25:54.140+0000] {local_task_job_runner.py:243} INFO - Task exited with return code 0
+[2025-10-07T21:25:54.147+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
