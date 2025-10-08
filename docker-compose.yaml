@@ -187,17 +187,6 @@ services:
      
       sleep 3000 "
 
-   redis:
-      image: redis:${REDIS_VERSION}
-      expose:
-        - 6379
-      healthcheck:
-        test: ["CMD", "redis-cli", "ping"]
-        interval: 5s
-        timeout: 30s
-        retries: 50
-      restart: always
-
 
    postgres:
     image: postgres:13
@@ -214,7 +203,6 @@ services:
       interval: 10s
       retries: 5
       start_period: 5s
-    restart: always
 
    airflow-webserver:
     <<: *airflow-common
@@ -227,7 +215,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    restart: always
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -242,7 +229,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    restart: always
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -257,7 +243,6 @@ services:
       timeout: 10s
       retries: 5
       start_period: 30s
-    restart: always
     depends_on:
       <<: *airflow-common-depends-on
       airflow-init:
@@ -327,7 +312,6 @@ services:
     volumes:
       - ${AIRFLOW_PROJ_DIR:-.}:/sources
 
-
    metabase:
     image: metabase/metabase:latest
     hostname: metabase
@@ -379,8 +363,6 @@ services:
       - ./spark/util:/util/
       - ./spark/work:/home/user
       - ./spark/env:/env
-
-
 
 volumes:
   postgres-db-volume:
